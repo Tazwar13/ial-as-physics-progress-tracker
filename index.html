@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edexcel IAL AS Physics Mastery Tracker &amp; Blind QP Grader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020305;
+      --surface: #06080c;
+      --surface-2: #0b0f16;
+      --surface-3: #101620;
+      --bg-input: #05070b;
+
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: #1d293d;
+
+      --ink-primary: #eef3f9;
+      --ink-secondary: #a8b4c6;
+      --ink-muted: #6f7c91;
+
+      --grad-cobalt: linear-gradient(135deg, #0b1f3d 0%, #1d4ed8 58%, #2563eb 100%);
+      --grad-emerald: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+
+      --cobalt-soft: #60a5fa;
+      --cobalt-tint: rgba(37, 99, 235, 0.16);
+      --cobalt-border: rgba(96, 165, 250, 0.45);
+
+      --red-hollow-bg: transparent;
+      --red-hollow-hover: rgba(224, 82, 82, 0.10);
+      --red-border: #e05252;
+      --red-text: #e05252;
+
+      --emerald-soft: #6ee7b7;
+      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.45);
+
+      --font-display: 'Bebas Neue', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+      --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-editorial: 'Cormorant Garamond', 'Apple Garamond', Georgia, serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+
+      --r-card: 10px;
+      --r-ctrl: 7px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+      padding: 2px 0;
+    }
+
+    .editorial-italic {
+      font-family: var(--font-editorial);
+      font-style: italic;
+    }
+
+    .log-mono,
+    input.share-url {
+      font-family: var(--font-mono);
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: super;
+    }
+
+    button, input, textarea {
+      font-family: var(--font-body);
+      color: var(--ink-primary);
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--border-strong);
+      background: #141923;
+    }
+
+    button.active {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt-border);
+      color: #DBEAFE;
+    }
+
+    button.btn-cobalt {
+      background: var(--grad-cobalt);
+      border-color: var(--cobalt-border);
+      color: #FFFFFF;
+    }
+
+    button.btn-cobalt:hover { filter: brightness(1.08); }
+
+    button.btn-crimson {
+      background: var(--red-hollow-bg);
+      border: 1.5px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    button.btn-crimson:hover {
+      background: var(--red-hollow-hover);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(3, 4, 6, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-title {
+      font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+      color: var(--ink-primary);
+    }
+
+    .countdown-badge {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: var(--r-ctrl);
+      background: var(--red-hollow-bg);
+      border: 1.5px solid var(--red-border);
+      color: var(--red-text);
+      white-space: nowrap;
+    }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 18px 148px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 18px;
+    }
+
+    .card-elev {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      padding: 14px 16px;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+    }
+
+    .tag.cobalt {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt-soft);
+    }
+
+    .tag.crimson {
+      background: var(--red-hollow-bg);
+      border: 1.5px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .tag.emerald {
+      background: var(--emerald-tint);
+      border-color: var(--emerald-border);
+      color: var(--emerald-soft);
+    }
+
+    .muted {
+      color: var(--ink-secondary);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .share-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-url {
+      flex: 1 1 240px;
+      min-width: 0;
+      width: 100%;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      padding: 8px 11px;
+      font-size: 11.5px;
+      color: var(--cobalt-soft);
+    }
+
+    .meters-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .meter-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .bar-track {
+      margin-top: 10px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-cobalt { height: 100%; width: 0%; background: var(--grad-cobalt); transition: width 0.25s ease; }
+    .bar-emerald { height: 100%; width: 0%; background: var(--grad-emerald); transition: width 0.25s ease; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .topic-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-tile {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .topic-tile.active {
+      border-color: var(--cobalt-border);
+      background: var(--cobalt-tint);
+    }
+
+    .tick {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tick.verified {
+      background: var(--grad-emerald);
+      border-color: var(--emerald-border);
+      color: #FFFFFF;
+    }
+
+    .q-title { font-size: clamp(1.35rem, 2.2vw, 1.85rem); color: var(--ink-primary); }
+
+    .mcq-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .mcq-btn { text-align: left; padding: 10px 12px; }
+    .mcq-btn.correct { border-color: var(--emerald-border); background: var(--emerald-tint); color: #ECFDF5; }
+    .mcq-btn.wrong { border-color: var(--red-border); background: var(--red-hollow-bg); color: var(--red-text); }
+
+    .blind-input {
+      display: block;
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .blind-input::placeholder { color: var(--ink-muted); }
+    .blind-input:focus {
+      outline: none;
+      border-color: var(--cobalt-border);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    #ta-ext { min-height: 140px; }
+
+    .caret-note {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .caret-note.ok { border-color: var(--emerald-border); color: var(--emerald-soft); }
+    .caret-note.warn { border-color: var(--red-border); background: transparent; color: var(--red-text); }
+
+    .reveal-panel {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .crit-row {
+      padding: 9px 11px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .crit-row.hit { border-left: 3px solid #10b981; }
+    .crit-row.miss { border-left: 3px solid #e05252; border-color: rgba(224, 82, 82, 0.45); background: transparent; }
+
+    .sticky-actions {
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+      margin-top: 8px;
+      padding: 14px 16px;
+      border-radius: var(--r-card);
+      border: 1px solid var(--border-strong);
+      background: rgba(6, 8, 12, 0.96);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .err-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 10px;
+    }
+
+    .err-card {
+      padding: 10px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-align: center;
+    }
+
+    .err-card .code { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.05em; color: var(--ink-secondary); }
+    .err-card .count { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; color: var(--cobalt-soft); margin-top: 4px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 3, 5, 0.86);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      border-radius: var(--r-card);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      z-index: 70;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--cobalt-border);
+      background: var(--surface-2);
+      color: var(--ink-primary);
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="topbar-title">WPH11 &middot; WPH12 &middot; WPH13 &mdash; Examination Countdown</h1>
+      <div class="countdown-badge" id="countdown-pill" aria-live="polite">13D : 00H : 00M : 00S</div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="card">
+      <div class="row-between">
+        <div class="stack" style="gap:6px;min-width:0;flex:1 1 320px;">
+          <div class="cluster">
+            <span class="tag emerald hidden" id="peer-pill">Peer Mode Active</span>
+            <div class="cluster" role="group" aria-label="Grade boundary switcher">
+              <button type="button" class="gb-btn active" data-gb="WPH11">WPH11 A=60/80</button>
+              <button type="button" class="gb-btn" data-gb="WPH12">WPH12 A=61/80</button>
+              <button type="button" class="gb-btn" data-gb="WPH13">WPH13 A=35/50</button>
+            </div>
+          </div>
+          <h2 class="q-title">Exam Readiness &amp; Multi-Client Sync</h2>
+          <p class="muted">
+            Write exponents with <span class="editorial-italic">^</span> (for example <span class="editorial-italic">x^2</span> or <span class="editorial-italic">m s^-2</span>). Mark schemes remain hidden until you submit.
+          </p>
+        </div>
+
+        <div class="cluster" style="flex:1 1 340px;justify-content:flex-start;">
+          <button type="button" id="btn-peer-mode">Peer Mode: Off</button>
+          <button type="button" id="btn-paste-report">Paste Chat Score Report</button>
+          <button type="button" id="btn-import-json">Import JSON</button>
+          <input type="file" id="file-import" accept="application/json" class="hidden" />
+          <button type="button" id="btn-export-json">Export JSON</button>
+          <button type="button" id="btn-reset" class="btn-crimson">Reset</button>
+        </div>
+      </div>
+
+      <div class="share-bar">
+        <span class="tag cobalt">Share Hash</span>
+        <input type="text" id="share-url-input" class="share-url" readonly aria-label="Shareable URL hash" />
+        <button type="button" id="btn-encode-hash">Update Hash</button>
+        <button type="button" id="btn-copy-link" class="btn-cobalt">Copy Link</button>
+        <button type="button" id="btn-load-hash">Load Hash</button>
+      </div>
+
+      <div class="share-bar" style="margin-top:10px;padding-top:10px;">
+        <span class="tag emerald">Room Sync</span>
+        <input type="text" id="room-code-input" class="share-url" style="flex:0 1 180px;color:var(--emerald-soft);" placeholder="Room code (e.g. WPH-A1)" aria-label="Shared room code" />
+        <button type="button" id="btn-join-room" class="btn-cobalt">Join Room</button>
+        <button type="button" id="btn-push-room">Push Snapshot</button>
+        <button type="button" id="btn-pull-room">Pull Snapshot</button>
+        <span class="muted log-mono" id="room-status" style="font-size:11px;">Local only</span>
+      </div>
+
+      <div class="meters-grid">
+        <div class="card-elev">
+          <div class="row-between">
+            <span class="muted"><strong style="color:var(--ink-primary);">Mastery Bar</strong> <span class="editorial-italic">(&ge;85% AND QP gate)</span></span>
+            <span class="meter-num" id="mastery-text">0% (0/12)</span>
+          </div>
+          <div class="bar-track"><div class="bar-cobalt" id="mastery-bar"></div></div>
+          <div class="row-between" style="margin-top:8px;">
+            <span class="muted" id="verified-foot">0 / 12 verified</span>
+            <span class="muted log-mono" id="attempts-foot">0 attempts logged</span>
+          </div>
+        </div>
+
+        <div class="card-elev">
+          <div class="row-between">
+            <span class="muted" id="readiness-label">WPH11 Raw-to-A Readiness</span>
+            <span class="meter-num" id="readiness-raw">0 / 80</span>
+          </div>
+          <div class="bar-track"><div class="bar-emerald" id="readiness-bar"></div></div>
+          <div class="row-between" style="margin-top:8px;">
+            <span class="muted" id="readiness-pct">0% projected</span>
+            <span class="muted" id="readiness-gap">Target: 60/80</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="q-title">Syllabus Topics</h2>
+            <p class="editorial-italic muted">12 Edexcel IAL AS modules</p>
+          </div>
+          <span class="tag cobalt" id="checklist-ratio">0/12</span>
+        </div>
+
+        <div class="cluster" style="margin-top:12px;">
+          <button type="button" class="unit-btn active" data-unit="ALL">All</button>
+          <button type="button" class="unit-btn" data-unit="U1">U1</button>
+          <button type="button" class="unit-btn" data-unit="U2">U2</button>
+          <button type="button" class="unit-btn" data-unit="U3">U3</button>
+        </div>
+
+        <div class="topic-grid" id="topic-grid"></div>
+      </aside>
+
+      <main class="stack">
+        <div class="card row-between" style="padding:12px 16px;">
+          <div class="cluster" role="tablist">
+            <button type="button" class="view-btn active" data-view="studio">Blind QP Studio</button>
+            <button type="button" class="view-btn" data-view="diagnostics">Error-Spotter &amp; History</button>
+          </div>
+          <div class="cluster" role="group" aria-label="Question mode filter">
+            <button type="button" class="mode-btn active" data-mode="ALL">All</button>
+            <button type="button" class="mode-btn" data-mode="MCQ">MCQ</button>
+            <button type="button" class="mode-btn" data-mode="QP">Multi-part QP (4&ndash;5m)</button>
+            <button type="button" class="mode-btn" data-mode="EXT">Extended 6-Mark LoR</button>
+            <button type="button" class="mode-btn" data-mode="PRAC">Unit 3 Core Practical</button>
+          </div>
+        </div>
+
+        <section id="view-studio" class="stack">
+          <div class="card">
+            <div class="row-between">
+              <div class="stack" style="gap:6px;">
+                <div class="cluster">
+                  <span class="tag cobalt" id="active-code-pill">U1 &middot; WPH11</span>
+                  <span class="tag crimson" id="active-gate-pill">QP Gate: Pending</span>
+                </div>
+                <h2 class="q-title" id="active-topic-title">Kinematics &amp; SUVAT</h2>
+                <p class="muted" id="active-topic-spec"></p>
+              </div>
+              <div class="cluster">
+                <button type="button" id="btn-new-variant">New Question Set</button>
+                <button type="button" id="btn-clear-draft-top">Clear Draft</button>
+                <button type="button" id="btn-submit-grading-top" class="btn-cobalt">Submit for Grading</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="sec-mcq">
+            <div class="row-between">
+              <h3 class="q-title">Part A &middot; Multiple Choice</h3>
+              <span class="tag cobalt" id="mcq-counter">0/2</span>
+            </div>
+            <div class="stack" id="mcq-list" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card" id="sec-qp">
+            <h3 class="q-title">Part B &middot; Multi-part QP (4&ndash;5 Marks, Blind)</h3>
+            <p class="muted" style="margin-top:4px;">Enter full working with <span class="editorial-italic">^</span> powers. Criteria unlock after grading.</p>
+            <div class="card-elev stack" id="qp-card" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card" id="sec-ext">
+            <h3 class="q-title">Part C &middot; Extended 6-Mark Level-of-Response (Blind)</h3>
+            <p class="muted" style="margin-top:4px;">State cause, mechanism, and observable effect clearly.</p>
+            <div class="card-elev stack" id="ext-card" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="card" id="sec-prac">
+            <h3 class="q-title">Part D &middot; Unit 3 Core Practical (Blind)</h3>
+            <p class="muted" style="margin-top:4px;">Include linearised axes, controls, and uncertainty logic.</p>
+            <div class="card-elev stack" id="prac-card" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="sticky-actions">
+            <span class="editorial-italic muted" style="font-size:15px;">Ready to reveal M1/A1/C1 criteria and log diagnostics?</span>
+            <div class="cluster">
+              <button type="button" id="btn-clear-draft-bottom">Clear Draft</button>
+              <button type="button" id="btn-submit-grading-bottom" class="btn-cobalt">Submit for Grading</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-diagnostics" class="stack hidden">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <h2 class="q-title">Error-Spotter Matrix</h2>
+                <p class="muted">SIGN, UNIT, DEF, UNC, SF, VEC, and LOGIC error breakdown.</p>
+              </div>
+              <div class="cluster">
+                <button type="button" id="btn-drill-weakest" class="btn-cobalt">Drill Weakest Code</button>
+                <button type="button" id="btn-clear-resolved">Clear Resolved</button>
+              </div>
+            </div>
+            <div class="err-grid" id="err-grid"></div>
+            <div class="stack" id="weak-list" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="q-title">Attempt History</h2>
+            <div class="stack" id="history-list" style="margin-top:12px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-label="Paste chat score report">
+    <div class="modal-box">
+      <div class="row-between">
+        <h2 class="q-title">Paste Chat Score Report</h2>
+        <button type="button" id="close-report-modal">Close</button>
+      </div>
+      <p class="muted">Example: <span class="editorial-italic">Kinematics &amp; SUVAT: MCQ 90%, QP 80%, tag SIGN</span></p>
+      <textarea id="report-textarea" class="blind-input" rows="5" placeholder="Paste one score line per topic..."></textarea>
+      <div class="cluster" style="justify-content:flex-end;">
+        <button type="button" id="apply-report-btn" class="btn-cobalt">Import Report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-label="Confirm reset">
+    <div class="modal-box">
+      <h2 class="q-title">Reset All Progress?</h2>
+      <p class="muted">This clears LocalStorage scores, drafts, weak spots, and attempt history.</p>
+      <div class="cluster" style="justify-content:flex-end;">
+        <button type="button" id="cancel-reset-btn">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="btn-crimson">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ial_as_physics_blind_grader_v5';
+      const EXAM_TARGET_MS = Date.now() + 13 * 24 * 60 * 60 * 1000;
+      const ERROR_CODES = ['SIGN', 'UNIT', 'DEF', 'UNC', 'SF', 'VEC', 'LOGIC'];
+      const ROOM_API_BASE = 'https://api.restful-api.dev/objects';
+
+      const GRADE_BOUNDS = {
+        WPH11: { unit: 'U1', label: 'WPH11', max: 80, gradeA: 60 },
+        WPH12: { unit: 'U2', label: 'WPH12', max: 80, gradeA: 61 },
+        WPH13: { unit: 'U3', label: 'WPH13', max: 50, gradeA: 35 }
+      };
+
+      const TOPICS = [
+        {
+          id: 'u1-kinematics', unit: 'U1', code: 'WPH11', title: 'Kinematics & SUVAT',
+          spec: 'Displacement, velocity, acceleration, SUVAT equations, v-t and s-t graphs.',
+          mcqs: [
+            { q: 'A car decelerates uniformly from 24.0 m s<sup>-1</sup> to rest in 4.0 s. Stopping displacement is:', options: ['48 m', '96 m', '24 m', '12 m'], answer: 0, tag: 'LOGIC', why: 's = ((u + v)/2)t = 48 m.' },
+            { q: 'Area under a velocity-time graph represents:', options: ['Gradient', 'Displacement', 'Jerk', 'Frequency'], answer: 1, tag: 'DEF', why: 'Integral of v(t) is displacement.' }
+          ],
+          qp: { marks: 5, stem: 'A stone is projected vertically upwards at 14.7 m s<sup>-1</sup>. Show working for maximum height (~11.0 m) and velocity 2.50 s after launch with direction.', scheme: 'v^2 = u^2 + 2as => 11.0 m; v = u + at => -9.8 m s^-1 (downwards).', checks: [{ code: 'M1', label: 'SUVAT setup & 11.0 m', tag: 'SIGN', tokens: ['11.0', 'v^2', '2as'] }, { code: 'A1', label: 'Velocity & sign at 2.50 s', tag: 'VEC', tokens: ['-9.8', 'down', '2.50'] }] },
+          ext: { marks: 6, stem: 'Compare vertical free fall in a vacuum with motion in air using acceleration, drag, and terminal velocity.', scheme: 'Constant acceleration in vacuum; drag increases with speed until F_net = 0.', checks: [{ code: 'M1', label: 'Drag & net force reasoning', tag: 'LOGIC', tokens: ['drag', 'weight', 'acceleration'] }, { code: 'C1', label: 'Terminal velocity balance', tag: 'DEF', tokens: ['terminal', 'zero', 'resultant'] }] },
+          prac: { marks: 4, stem: 'Light gates measure fall time t for a card of length 0.050 m through height h. Describe a linearised graph and one systematic error.', scheme: 'Plot h vs t^2; air resistance or gate delay shifts result.', checks: [{ code: 'M1', label: 'Linear plot using t^2', tag: 'UNC', tokens: ['t^2', 'gradient', '2'] }, { code: 'A1', label: 'Systematic error & SF', tag: 'SF', tokens: ['resistance', 'delay', 'error'] }] }
+        },
+        {
+          id: 'u1-projectiles', unit: 'U1', code: 'WPH11', title: 'Projectiles & Vectors',
+          spec: '2D component resolution, independent horizontal/vertical motion, equilibrium triangles.',
+          mcqs: [
+            { q: 'At the apex of a projectile trajectory, its acceleration is:', options: ['Zero', 'Horizontal only', 'Vertically downwards', 'Speed-dependent'], answer: 2, tag: 'VEC', why: 'Gravity acts vertically downwards throughout flight.' },
+            { q: 'Launched at 20 m s<sup>-1</sup> at 30&deg; above horizontal, horizontal speed is:', options: ['10 m s<sup>-1</sup>', '17.3 m s<sup>-1</sup>', '20 m s<sup>-1</sup>', '34.6 m s<sup>-1</sup>'], answer: 1, tag: 'VEC', why: 'u_x = 20 cos(30 deg) = 17.3 m s^-1.' }
+          ],
+          qp: { marks: 5, stem: 'A ball leaves level ground at 20.0 m s<sup>-1</sup> at 30&deg;. Calculate time to apex and horizontal range.', scheme: 't_up = 1.02 s; T = 2.04 s; range = 35.3 m.', checks: [{ code: 'M1', label: 'Components & apex time', tag: 'VEC', tokens: ['1.02', 'sin', 'cos'] }, { code: 'A1', label: 'Flight time & range', tag: 'SF', tokens: ['35.3', '2.04', 'range'] }] },
+          ext: { marks: 6, stem: 'Explain how air resistance changes range, peak height, and landing angle of a projectile.', scheme: 'Drag shortens range, lowers apex, and steepens landing angle.', checks: [{ code: 'M1', label: 'Range & height reduction', tag: 'SIGN', tokens: ['drag', 'height', 'range'] }, { code: 'C1', label: 'Asymmetric landing angle', tag: 'LOGIC', tokens: ['steeper', 'angle', 'asymmetric'] }] },
+          prac: { marks: 4, stem: 'State two precautions to eliminate parallax and scaling errors in video projectile analysis.', scheme: 'Camera axis perpendicular to plane; calibration scale in same plane.', checks: [{ code: 'M1', label: 'Perpendicular alignment', tag: 'UNC', tokens: ['perpendicular', 'plane', 'parallax'] }, { code: 'A1', label: 'Coplanar calibration', tag: 'DEF', tokens: ['scale', 'same', 'plane'] }] }
+        },
+        {
+          id: 'u1-forces', unit: 'U1', code: 'WPH11', title: "Forces, Newton's Laws & Equilibrium",
+          spec: 'Free-body diagrams, F = ma, Newton 3rd law pairs, moments, inclined planes.',
+          mcqs: [
+            { q: 'A Newton 3rd law pair consists of:', options: ['Equal forces on one body', 'Equal opposite forces of same type on two bodies', 'Weight and normal reaction', 'Thrust and drag'], answer: 1, tag: 'DEF', why: 'Same type, equal magnitude, opposite direction on two bodies.' },
+            { q: 'A 5.0 kg block on a 30&deg; slope has normal reaction closest to:', options: ['49 N', '25 N', '43 N', '5.0 N'], answer: 2, tag: 'VEC', why: 'N = W cos(30 deg) = 42.5 N.' }
+          ],
+          qp: { marks: 4, stem: 'A uniform 4.0 m beam is pivoted at its centre. A 60 N load hangs 1.5 m left; find the downward force 1.5 m right for equilibrium.', scheme: 'Clockwise = anticlockwise moments => F = 60 N.', checks: [{ code: 'M1', label: 'Principle of moments', tag: 'LOGIC', tokens: ['moment', '60', 'equilibrium'] }, { code: 'A1', label: 'Direction & unit', tag: 'SIGN', tokens: ['down', 'pivot', 'n'] }] },
+          ext: { marks: 6, stem: 'State the conditions for static equilibrium and contrast a couple with a single force.', scheme: 'Zero resultant force and moment; couple is two equal opposite non-collinear forces.', checks: [{ code: 'M1', label: 'Force & moment balance', tag: 'DEF', tokens: ['resultant', 'moment', 'zero'] }, { code: 'C1', label: 'Couple definition', tag: 'LOGIC', tokens: ['couple', 'parallel', 'torque'] }] },
+          prac: { marks: 4, stem: 'Describe how to locate the centre of gravity of an irregular lamina.', scheme: 'Suspend from three holes with a plumb line; intersection gives CoG.', checks: [{ code: 'M1', label: 'Three suspensions', tag: 'LOGIC', tokens: ['plumb', 'intersection', 'three'] }, { code: 'A1', label: 'Vertical alignment', tag: 'UNC', tokens: ['vertical', 'balance', 'hole'] }] }
+        },
+        {
+          id: 'u1-momentum', unit: 'U1', code: 'WPH11', title: 'Momentum, Impulse & Conservation',
+          spec: 'p = mv, F = dp/dt, impulse from F-t area, elastic vs inelastic collisions.',
+          mcqs: [
+            { q: 'Impulse equals:', options: ['Change in KE', 'Rate of change of momentum', 'Area under F-t graph', 'Mass times acceleration'], answer: 2, tag: 'DEF', why: 'Impulse = delta p = area under F-t graph.' },
+            { q: 'In an isolated inelastic collision:', options: ['p and KE conserved', 'p conserved; KE not', 'KE conserved; p not', 'Neither conserved'], answer: 1, tag: 'LOGIC', why: 'Momentum is conserved; KE is dissipated.' }
+          ],
+          qp: { marks: 4, stem: 'A 0.15 kg ball hits a wall at 12 m s<sup>-1</sup> and rebounds at 10 m s<sup>-1</sup>. Find impulse magnitude and explain why padding lowers peak force.', scheme: 'delta p = 3.3 N s; longer contact time reduces F.', checks: [{ code: 'M1', label: 'Sign-aware impulse', tag: 'SIGN', tokens: ['3.3', 'rebound', 'momentum'] }, { code: 'A1', label: 'Contact time effect', tag: 'LOGIC', tokens: ['time', 'force', 'longer'] }] },
+          ext: { marks: 6, stem: 'Use conservation of momentum and Newton laws to explain recoil and crumple zones.', scheme: 'Zero initial momentum yields opposite momenta; longer stopping time lowers force.', checks: [{ code: 'M1', label: 'Momentum conservation', tag: 'LOGIC', tokens: ['momentum', 'conserved', 'opposite'] }, { code: 'C1', label: 'Impulse & safety', tag: 'UNIT', tokens: ['time', 'force', 'deceleration'] }] },
+          prac: { marks: 4, stem: 'How do you confirm a light-gate collision is elastic?', scheme: 'Compare total KE before and after within combined uncertainty.', checks: [{ code: 'M1', label: 'KE comparison', tag: 'LOGIC', tokens: ['kinetic', 'before', 'after'] }, { code: 'A1', label: 'Uncertainty check', tag: 'UNC', tokens: ['uncertainty', 'error', 'within'] }] }
+        },
+        {
+          id: 'u1-energy', unit: 'U1', code: 'WPH11', title: 'Work, Energy, Power & Efficiency',
+          spec: 'W = Fs cos(theta), conservation of energy, P = Fv, efficiency.',
+          mcqs: [
+            { q: 'A crane lifts 400 kg steadily at 1.5 m s<sup>-1</sup>. Useful power is closest to:', options: ['600 W', '5.9 kW', '2.7 kW', '39 kW'], answer: 1, tag: 'UNIT', why: 'P = Wv = 5.89 kW.' },
+            { q: 'Work done by a force perpendicular to displacement is:', options: ['Fs', '-Fs', 'Zero', '0.5 Fs'], answer: 2, tag: 'VEC', why: 'cos(90 deg) = 0.' }
+          ],
+          qp: { marks: 4, stem: 'A cyclist and bike (80 kg) climb a 1-in-12 slope at 5.0 m s<sup>-1</sup> against 15 N drag. Calculate useful power.', scheme: 'F = 80.4 N; P = Fv = 402 W.', checks: [{ code: 'M1', label: 'Slope & drag sum', tag: 'VEC', tokens: ['80', '15', 'slope'] }, { code: 'A1', label: 'Power & unit', tag: 'UNIT', tokens: ['402', 'fv', 'watt'] }] },
+          ext: { marks: 6, stem: 'Compare regenerative braking in EVs with friction braking.', scheme: 'Regenerative charges battery; friction dissipates KE as heat.', checks: [{ code: 'M1', label: 'Electrical recovery', tag: 'LOGIC', tokens: ['electrical', 'battery', 'generator'] }, { code: 'C1', label: 'Thermal loss', tag: 'DEF', tokens: ['thermal', 'heat', 'efficiency'] }] },
+          prac: { marks: 4, stem: 'List measurements needed for the efficiency of a DC motor lifting a mass.', scheme: 'V, I, mass, height, time; efficiency = mgh / (VIt).', checks: [{ code: 'M1', label: 'Electrical input', tag: 'UNIT', tokens: ['volt', 'current', 'time'] }, { code: 'A1', label: 'Mechanical output', tag: 'LOGIC', tokens: ['mass', 'height', 'mgh'] }] }
+        },
+        {
+          id: 'u1-materials', unit: 'U1', code: 'WPH11', title: 'Materials & Young Modulus',
+          spec: "Hooke's law, stress, strain, Young modulus E, strain energy, ductile/brittle/polymeric curves.",
+          mcqs: [
+            { q: 'Which quantity has the same SI unit as Young modulus?', options: ['Force', 'Strain', 'Stress', 'Energy'], answer: 2, tag: 'UNIT', why: 'E = stress/strain has units of Pa.' },
+            { q: 'Area under a force-extension graph up to proportionality equals:', options: ['Young modulus', 'Elastic strain energy', 'Stress', 'UTS'], answer: 1, tag: 'DEF', why: 'Work done stretching = 0.5 Fx.' }
+          ],
+          qp: { marks: 4, stem: 'A 2.0 m wire of diameter 0.80 mm extends by 1.2 mm under 120 N. Calculate Young modulus.', scheme: 'A = 5.0e-7 m^2; E = FL/(Ax) = 4.0e11 Pa.', checks: [{ code: 'M1', label: 'Area conversion', tag: 'UNIT', tokens: ['10^-7', '10^-6', 'area'] }, { code: 'A1', label: 'E calculation', tag: 'SF', tokens: ['10^11', '4.0', 'strain'] }] },
+          ext: { marks: 6, stem: 'Contrast stress-strain curves of ductile metal, brittle glass, and rubber.', scheme: 'Ductile yields plastically; brittle snaps; rubber shows hysteresis.', checks: [{ code: 'M1', label: 'Ductile vs brittle', tag: 'DEF', tokens: ['plastic', 'brittle', 'fracture'] }, { code: 'C1', label: 'Rubber hysteresis', tag: 'LOGIC', tokens: ['hysteresis', 'loop', 'rubber'] }] },
+          prac: { marks: 4, stem: 'Why is a reference wire paired with the test wire in Young modulus tests?', scheme: 'Cancels thermal drift and rig yield; long wire lowers % uncertainty.', checks: [{ code: 'M1', label: 'Compensation', tag: 'UNC', tokens: ['thermal', 'reference', 'sag'] }, { code: 'A1', label: 'Precision', tag: 'SF', tokens: ['uncertainty', 'length', 'extension'] }] }
+        },
+        {
+          id: 'u2-waves', unit: 'U2', code: 'WPH12', title: 'Waves, Superposition & Diffraction',
+          spec: 'v = f*lambda, coherence, Young double slit, diffraction grating, stationary waves.',
+          mcqs: [
+            { q: 'Constructive interference path difference equals:', options: ['(n + 0.5)lambda', 'n*lambda', 'lambda/4', 'pi'], answer: 1, tag: 'DEF', why: 'Path difference = n*lambda.' },
+            { q: 'Higher grating line density causes:', options: ['Smaller angles', 'Larger angles & sharper maxima', 'Wider fringes', 'No change'], answer: 1, tag: 'LOGIC', why: 'Smaller d increases sin(theta) = n*lambda/d.' }
+          ],
+          qp: { marks: 4, stem: 'Light of 590 nm hits a 600 lines mm<sup>-1</sup> grating. Find the second-order diffraction angle.', scheme: 'd = 1.67e-6 m; theta = 45 deg.', checks: [{ code: 'M1', label: 'Spacing d', tag: 'UNIT', tokens: ['10^-6', '1.67', '600'] }, { code: 'A1', label: 'Angle & SF', tag: 'SF', tokens: ['45', 'sin', '2'] }] },
+          ext: { marks: 6, stem: 'Explain stationary wave formation and phase relations across nodes and antinodes.', scheme: 'Superposition of counter-propagating waves; phase flips by pi across a node.', checks: [{ code: 'M1', label: 'Superposition', tag: 'DEF', tokens: ['superposition', 'opposite', 'reflected'] }, { code: 'C1', label: 'Nodes & phase', tag: 'LOGIC', tokens: ['node', 'antinode', 'phase'] }] },
+          prac: { marks: 4, stem: 'How do you reduce percentage uncertainty in diffraction grating measurements?', scheme: 'Measure symmetric left/right orders, higher order n, larger screen distance.', checks: [{ code: 'M1', label: 'Symmetric orders', tag: 'UNC', tokens: ['both', 'order', 'zero'] }, { code: 'A1', label: 'Geometry', tag: 'SF', tokens: ['distance', 'angle', 'uncertainty'] }] }
+        },
+        {
+          id: 'u2-current-resistance', unit: 'U2', code: 'WPH12', title: 'Current, Potential Difference & Resistance',
+          spec: 'I = nAvq, Ohm law, I-V characteristics, resistivity, NTC thermistors.',
+          mcqs: [
+            { q: 'In I = nAvq, if n halves and v doubles in one wire, current:', options: ['Doubles', 'Halves', 'Stays constant', 'Quadruples'], answer: 2, tag: 'LOGIC', why: '(0.5n)(2v) = nv so I is unchanged.' },
+            { q: 'As temperature rises in an NTC thermistor, resistance:', options: ['Increases', 'Decreases', 'Stays constant', 'Becomes negative'], answer: 1, tag: 'DEF', why: 'Carrier density n increases sharply.' }
+          ],
+          qp: { marks: 3, stem: 'A wire (resistivity 1.1e-6 ohm m, length 1.5 m) has resistance 12 ohm. Find its cross-sectional area.', scheme: 'A = rho*L/R = 1.38e-7 m^2.', checks: [{ code: 'M1', label: 'Area value', tag: 'UNIT', tokens: ['10^-7', '1.38', 'rho'] }, { code: 'A1', label: 'Formula & unit', tag: 'SF', tokens: ['m^2', 'length', 'resistance'] }] },
+          ext: { marks: 6, stem: 'Explain why a filament lamp has a non-ohmic I-V characteristic.', scheme: 'Higher current heats filament; lattice vibrations rise, increasing R.', checks: [{ code: 'M1', label: 'Thermal scattering', tag: 'LOGIC', tokens: ['temperature', 'vibrate', 'collisions'] }, { code: 'C1', label: 'Resistance rise', tag: 'DEF', tokens: ['resistance', 'increases', 'ohmic'] }] },
+          prac: { marks: 4, stem: 'Why measure wire diameter at multiple angles and positions?', scheme: 'Checks non-uniformity; area scales with d^2.', checks: [{ code: 'M1', label: 'Uniformity', tag: 'UNC', tokens: ['uniform', 'average', 'micrometre'] }, { code: 'A1', label: 'Squared error', tag: 'SF', tokens: ['d^2', 'square', 'percentage'] }] }
+        },
+        {
+          id: 'u2-circuits', unit: 'U2', code: 'WPH12', title: 'DC Circuits, EMF & Internal Resistance',
+          spec: 'Kirchhoff laws, potential dividers, terminal p.d., EMF and internal resistance.',
+          mcqs: [
+            { q: 'A cell (EMF 1.50 V, r = 0.50 ohm) feeds a 2.50 ohm load. Terminal p.d. is:', options: ['1.50 V', '1.25 V', '0.25 V', '1.00 V'], answer: 1, tag: 'LOGIC', why: 'I = 0.50 A => V = 1.25 V.' },
+            { q: 'In V vs I for a cell, magnitude of gradient equals:', options: ['EMF', 'Internal resistance r', 'Load R', 'Power'], answer: 1, tag: 'SIGN', why: 'V = EMF - Ir so gradient is -r.' }
+          ],
+          qp: { marks: 4, stem: 'A 9.0 V battery (r = 1.2 ohm) is short-circuited. Find max current and explain open-circuit p.d.', scheme: 'I = 7.5 A; zero current means lost volts Ir is zero.', checks: [{ code: 'M1', label: 'Short-circuit current', tag: 'UNIT', tokens: ['7.5', '1.2', '9.0'] }, { code: 'A1', label: 'Open-circuit logic', tag: 'SIGN', tokens: ['lost', 'zero', 'current'] }] },
+          ext: { marks: 6, stem: 'Explain how an LDR potential divider switches a lamp on at dusk.', scheme: 'Darkness raises LDR resistance, shifting divider output above threshold.', checks: [{ code: 'M1', label: 'LDR response', tag: 'LOGIC', tokens: ['resistance', 'increases', 'light'] }, { code: 'C1', label: 'Divider action', tag: 'DEF', tokens: ['divider', 'voltage', 'threshold'] }] },
+          prac: { marks: 4, stem: 'How do you find EMF and internal resistance from a V vs I graph?', scheme: 'Intercept = EMF; magnitude of gradient = r.', checks: [{ code: 'M1', label: 'Intercept = EMF', tag: 'LOGIC', tokens: ['intercept', 'emf', 'y-axis'] }, { code: 'A1', label: 'Gradient = -r', tag: 'SIGN', tokens: ['gradient', 'internal', 'resistance'] }] }
+        },
+        {
+          id: 'u2-quantum', unit: 'U2', code: 'WPH12', title: 'Quantum Physics & Wave-Particle Duality',
+          spec: 'E = hf, photoelectric effect, work function, stopping potential, de Broglie wavelength.',
+          mcqs: [
+            { q: 'Dimming light above threshold frequency causes maximum photoelectron KE to:', options: ['Decrease', 'Increase', 'Stays unchanged', 'Drop to zero'], answer: 2, tag: 'LOGIC', why: 'KE_max depends on frequency, not intensity.' },
+            { q: 'de Broglie wavelength decreases when electron speed:', options: ['Decreases', 'Increases', 'Stays constant', 'Equals zero'], answer: 1, tag: 'DEF', why: 'lambda = h/(mv) falls as momentum rises.' }
+          ],
+          qp: { marks: 5, stem: 'Metal work function is 4.3 eV. Find threshold frequency and max KE for 250 nm UV light.', scheme: 'f0 = 1.04e15 Hz; KE_max = 1.08e-19 J.', checks: [{ code: 'M1', label: 'eV conversion & f0', tag: 'UNIT', tokens: ['10^15', '1.6', 'threshold'] }, { code: 'A1', label: 'Photon minus phi', tag: 'LOGIC', tokens: ['10^-19', 'kinetic', 'wavelength'] }] },
+          ext: { marks: 6, stem: 'Explain how the photoelectric effect supports the photon model.', scheme: 'Discrete 1-to-1 hf interactions explain threshold frequency and instantaneous emission.', checks: [{ code: 'M1', label: 'Threshold & delay', tag: 'LOGIC', tokens: ['threshold', 'photon', 'instant'] }, { code: 'C1', label: 'Rate vs KE_max', tag: 'DEF', tokens: ['intensity', 'rate', 'energy'] }] },
+          prac: { marks: 4, stem: 'How do you determine Planck constant using LEDs?', scheme: 'Measure turn-on p.d. V0; plot eV0 vs 1/lambda to extract h.', checks: [{ code: 'M1', label: 'Threshold p.d.', tag: 'UNC', tokens: ['voltage', 'turn', 'led'] }, { code: 'A1', label: 'Gradient fit', tag: 'LOGIC', tokens: ['gradient', 'wavelength', 'planck'] }] }
+        },
+        {
+          id: 'u3-design', unit: 'U3', code: 'WPH13', title: 'Experimental Design, Variables & Controls',
+          spec: 'Variables, controls, instrument selection, repeatability vs reproducibility.',
+          mcqs: [
+            { q: 'Repeatability vs reproducibility contrasts:', options: ['Same vs different setup/team', 'Random vs systematic error', 'Accuracy vs precision', 'Linear vs log fit'], answer: 0, tag: 'DEF', why: 'Repeatability = same setup; reproducibility = independent team/setup.' },
+            { q: 'Best instrument for wire diameter to 0.01 mm:', options: ['Metre rule', 'Vernier calliper', 'Micrometre', 'Tape'], answer: 2, tag: 'UNC', why: 'Micrometre screw gauge resolves 0.01 mm.' }
+          ],
+          qp: { marks: 5, stem: 'Plan an experiment for terminal velocity vs sphere radius in oil, including two controls.', scheme: 'Time steady fall after terminal velocity; control temperature and fluid density.', checks: [{ code: 'M1', label: 'Steady-state timing', tag: 'LOGIC', tokens: ['terminal', 'distance', 'time'] }, { code: 'A1', label: 'Control variables', tag: 'DEF', tokens: ['temperature', 'density', 'viscosity'] }] },
+          ext: { marks: 6, stem: 'Evaluate a resonance-tube experiment for speed of sound in air.', scheme: 'Subtract successive lengths to cancel end correction; repeat and control temperature.', checks: [{ code: 'M1', label: 'End correction', tag: 'UNC', tokens: ['end', 'correction', 'length'] }, { code: 'C1', label: 'Repeatability', tag: 'LOGIC', tokens: ['frequency', 'wavelength', 'repeat'] }] },
+          prac: { marks: 4, stem: 'State a wall-effect error in Stokes viscosity tests and how to minimise it.', scheme: 'Narrow walls increase drag; use a wide cylinder and central release.', checks: [{ code: 'M1', label: 'Wall drag', tag: 'UNC', tokens: ['wall', 'drag', 'narrow'] }, { code: 'A1', label: 'Mitigation', tag: 'LOGIC', tokens: ['wide', 'diameter', 'centre'] }] }
+        },
+        {
+          id: 'u3-uncertainties', unit: 'U3', code: 'WPH13', title: 'Uncertainties, Error Bars & Data Analysis',
+          spec: 'Absolute/percentage uncertainties, error bars, worst-fit gradients, anomalies.',
+          mcqs: [
+            { q: 'If X = A^2 / B, percentage uncertainty in X is:', options: ['2(%A) - %B', '2(%A) + %B', '(%A)/2 + %B', '%A + %B'], answer: 1, tag: 'UNC', why: 'Uncertainties always add: %X = 2(%A) + %B.' },
+            { q: '12.45 +/- 0.05 cm has percentage uncertainty closest to:', options: ['0.40%', '4.0%', '0.05%', '0.80%'], answer: 0, tag: 'SF', why: '0.05 / 12.45 * 100% = 0.40%.' }
+          ],
+          qp: { marks: 4, stem: 'Best-fit gradient is 4.20; worst-fit gradients are 4.55 and 3.90. Find absolute and percentage uncertainty.', scheme: 'delta m = 0.33; % = 7.7%.', checks: [{ code: 'M1', label: 'Half-range gradient', tag: 'UNC', tokens: ['0.33', '0.325', 'half'] }, { code: 'A1', label: 'Percentage & SF', tag: 'SF', tokens: ['7.7', '7.74', '4.20'] }] },
+          ext: { marks: 6, stem: 'Explain how error bars and worst-fit lines test y = kx proportionality.', scheme: 'Line passes through error bars; worst-fit intercepts include origin.', checks: [{ code: 'M1', label: 'Error-bar fit', tag: 'UNC', tokens: ['error', 'bars', 'fit'] }, { code: 'C1', label: 'Origin check', tag: 'LOGIC', tokens: ['origin', 'proportional', 'intercept'] }] },
+          prac: { marks: 4, stem: 'What does a non-zero intercept on a linearised circuit plot indicate?', scheme: 'Systematic zero error, calibration offset, or meter loading.', checks: [{ code: 'M1', label: 'Systematic offset', tag: 'UNC', tokens: ['systematic', 'zero', 'offset'] }, { code: 'A1', label: 'Verification', tag: 'LOGIC', tokens: ['calibrate', 'check', 'resistance'] }] }
+        }
+      ];
+
+      const EXTRA_VARIANTS = {
+        'u1-kinematics': {
+          mcqs: [
+            { q: 'A cyclist accelerates from 4.0 m s<sup>-1</sup> to 10.0 m s<sup>-1</sup> over 21 m. Acceleration is:', options: ['1.0 m s<sup>-2</sup>', '2.0 m s<sup>-2</sup>', '3.0 m s<sup>-2</sup>', '4.0 m s<sup>-2</sup>'], answer: 1, tag: 'LOGIC', why: 'v^2 = u^2 + 2as => 100 = 16 + 42a => a = 2.0 m s^-2.' },
+            { q: 'Which graph shows constant non-zero acceleration?', options: ['Horizontal s-t line', 'Curved parabolic s-t line', 'Horizontal v-t line', 'Diagonal downward v-t to zero'], answer: 1, tag: 'DEF', why: 's = ut + 0.5at^2 is parabolic when a is constant.' }
+          ],
+          qp: { marks: 5, stem: 'A train starts from rest and accelerates at 1.2 m s<sup>-2</sup> for 15 s. Calculate final velocity and total distance travelled.', scheme: 'v = 18 m s^-1; s = 135 m.', checks: [{ code: 'M1', label: 'Final velocity v = at', tag: 'UNIT', tokens: ['18', '1.2', '15'] }, { code: 'A1', label: 'Distance s = 0.5at^2', tag: 'SF', tokens: ['135', '0.5', '15'] }] }
+        },
+        'u1-projectiles': {
+          mcqs: [
+            { q: 'Two identical balls are released from the same height: one dropped, one fired horizontally. Which lands first?', options: ['Dropped ball', 'Fired ball', 'Both simultaneously', 'Depends on horizontal speed'], answer: 2, tag: 'VEC', why: 'Vertical motion is independent of horizontal speed.' }
+          ],
+          qp: { marks: 4, stem: 'A cliff-top ball is launched horizontally at 12.0 m s<sup>-1</sup> and falls for 2.0 s. Calculate horizontal distance from the cliff.', scheme: 'x = 12.0 * 2.0 = 24.0 m.', checks: [{ code: 'M1', label: 'Horizontal equation', tag: 'VEC', tokens: ['12', '2.0', '24'] }, { code: 'A1', label: 'Unit & SF', tag: 'SF', tokens: ['24', 'm', 'horizontal'] }] }
+        },
+        'u2-waves': {
+          mcqs: [
+            { q: 'When a wave enters a denser medium at an angle, which quantity stays constant?', options: ['Wavelength', 'Speed', 'Frequency', 'Direction'], answer: 2, tag: 'DEF', why: 'Frequency is fixed by the source.' }
+          ]
+        },
+        'u2-quantum': {
+          mcqs: [
+            { q: 'Increasing light intensity above threshold frequency increases:', options: ['Maximum photoelectron KE', 'Stopping potential', 'Photoelectric current (rate)', 'Work function'], answer: 2, tag: 'LOGIC', why: 'More photons per second eject more electrons per second.' }
+          ]
+        }
+      };
+
+      function emptyState() {
+        const scores = {};
+        TOPICS.forEach((t) => {
+          scores[t.id] = { mcqPct: null, qpBestPct: 0, qpPasses: 0, verified: false, attempts: 0 };
+        });
+        return {
+          gb: 'WPH11',
+          unitFilter: 'ALL',
+          modeFilter: 'ALL',
+          view: 'studio',
+          peerMode: false,
+          activeTopicId: TOPICS[0].id,
+          variantIndex: {},
+          scores,
+          drafts: {},
+          reveals: {},
+          weakSpots: [],
+          history: []
+        };
+      }
+
+      function hasUnicodeSup(str) { return /[\u00B2\u00B3\u00B9\u2070-\u2079\u207B]/.test(str || ''); }
+      function norm(str) { return (str || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+      function encodeHash(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return '#state=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeHash(hashStr) {
+        const m = (hashStr || '').match(/state=([A-Za-z0-9\-_]+)/);
+        if (!m) return null;
+        const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function loadState() {
+        const base = emptyState();
+        try {
+          const fromHash = decodeHash(window.location.hash);
+          if (fromHash && fromHash.scores) return { ...base, ...fromHash, scores: { ...base.scores, ...fromHash.scores } };
+        } catch (_e) {}
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return { ...base, ...p, scores: { ...base.scores, ...(p.scores || {}) } };
+          }
+        } catch (_e) {}
+        return base;
+      }
+
+      let state = loadState();
+      let roomCode = '';
+      let roomChannel = null;
+      let roomRecordId = '';
+
+      function getActiveTopic(topicId) {
+        const base = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
+        const extras = EXTRA_VARIANTS[base.id];
+        if (!state.variantIndex) state.variantIndex = {};
+        const seed = state.variantIndex[base.id] || 0;
+        if (!extras || seed === 0) return base;
+        const mergedMcqs = seed % 2 === 1 && extras.mcqs
+          ? [...extras.mcqs, ...base.mcqs].slice(0, base.mcqs.length)
+          : base.mcqs;
+        const mergedQp = seed % 2 === 1 && extras.qp ? extras.qp : base.qp;
+        return { ...base, mcqs: mergedMcqs, qp: mergedQp };
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+        updateShareInput();
+      }
+
+      function updateShareInput() {
+        const payload = { gb: state.gb, peerMode: state.peerMode, scores: state.scores, weakSpots: state.weakSpots.slice(0, 30) };
+        const el = document.getElementById('share-url-input');
+        const base = window.location.href.split('#')[0];
+        const roomPart = roomCode ? `&room=${encodeURIComponent(roomCode)}` : '';
+        if (el) el.value = base + encodeHash(payload) + roomPart;
+      }
+
+      function setRoomStatus(msg) {
+        const el = document.getElementById('room-status');
+        if (el) el.textContent = msg;
+      }
+
+      function buildSnapshot() {
+        return {
+          updatedAt: new Date().toISOString(),
+          gb: state.gb,
+          scores: state.scores,
+          weakSpots: state.weakSpots.slice(0, 40),
+          history: state.history.slice(0, 20)
+        };
+      }
+
+      function mergeSnapshot(snap) {
+        if (!snap || !snap.scores) return;
+        TOPICS.forEach((t) => {
+          const remote = snap.scores[t.id];
+          if (!remote) return;
+          const local = state.scores[t.id] || { mcqPct: null, qpBestPct: 0, qpPasses: 0, verified: false, attempts: 0 };
+          state.scores[t.id] = {
+            mcqPct: remote.mcqPct !== null && remote.mcqPct !== undefined ? Math.max(local.mcqPct ?? 0, remote.mcqPct) : local.mcqPct,
+            qpBestPct: Math.max(local.qpBestPct || 0, remote.qpBestPct || 0),
+            qpPasses: Math.max(local.qpPasses || 0, remote.qpPasses || 0),
+            verified: Boolean(local.verified || remote.verified),
+            attempts: Math.max(local.attempts || 0, remote.attempts || 0)
+          };
+          recomputeTopic(t.id);
+        });
+        saveState();
+        renderAll();
+      }
+
+      async function pushRoomSnapshot(silent) {
+        if (!roomCode) return toast('Enter a room code first.');
+        const snap = buildSnapshot();
+        if (roomChannel) roomChannel.postMessage({ type: 'snapshot', room: roomCode, snap });
+        try {
+          const storageKey = 'ial_room_' + roomCode;
+          const existingId = localStorage.getItem(storageKey) || roomRecordId;
+          const res = await fetch(existingId ? `${ROOM_API_BASE}/${existingId}` : ROOM_API_BASE, {
+            method: existingId ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: storageKey, data: snap })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.id) { roomRecordId = json.id; localStorage.setItem(storageKey, json.id); }
+            setRoomStatus(`Room ${roomCode} · Synced`);
+            if (!silent) toast(`Pushed snapshot to ${roomCode}.`);
+            return;
+          }
+        } catch (_e) {}
+        setRoomStatus(`Room ${roomCode} · Tab-sync only`);
+        if (!silent) toast('Cloud relay unreachable; sent via same-browser tab sync.');
+      }
+
+      async function pullRoomSnapshot(silent) {
+        if (!roomCode) return toast('Enter a room code first.');
+        if (roomChannel) roomChannel.postMessage({ type: 'request', room: roomCode });
+        try {
+          const storageKey = 'ial_room_' + roomCode;
+          const knownId = localStorage.getItem(storageKey) || roomRecordId;
+          if (knownId) {
+            const res = await fetch(`${ROOM_API_BASE}/${knownId}`);
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.data) {
+                mergeSnapshot(json.data);
+                setRoomStatus(`Room ${roomCode} · Pulled`);
+                if (!silent) toast(`Pulled latest scores for ${roomCode}.`);
+                return;
+              }
+            }
+          }
+          const listRes = await fetch(ROOM_API_BASE);
+          if (listRes.ok) {
+            const items = await listRes.json();
+            const match = Array.isArray(items) ? items.find((it) => it && it.name === storageKey) : null;
+            if (match && match.id && match.data) {
+              roomRecordId = match.id;
+              localStorage.setItem(storageKey, match.id);
+              mergeSnapshot(match.data);
+              setRoomStatus(`Room ${roomCode} · Pulled`);
+              if (!silent) toast(`Joined & pulled room ${roomCode}.`);
+              return;
+            }
+          }
+        } catch (_e) {}
+        setRoomStatus(`Room ${roomCode} · Waiting`);
+        if (!silent) toast('No remote snapshot yet; push yours first.');
+      }
+
+      function joinRoom(code) {
+        const clean = (code || '').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
+        if (!clean) return toast('Enter a valid room code.');
+        roomCode = clean;
+        const inp = document.getElementById('room-code-input');
+        if (inp) inp.value = roomCode;
+        if (roomChannel) roomChannel.close();
+        if ('BroadcastChannel' in window) {
+          roomChannel = new BroadcastChannel('ial_phys_room_' + roomCode);
+          roomChannel.onmessage = (ev) => {
+            const msg = ev.data || {};
+            if (msg.room !== roomCode) return;
+            if (msg.type === 'snapshot' && msg.snap) mergeSnapshot(msg.snap);
+            if (msg.type === 'request') roomChannel.postMessage({ type: 'snapshot', room: roomCode, snap: buildSnapshot() });
+          };
+        }
+        updateShareInput();
+        setRoomStatus(`Room ${roomCode} · Connecting`);
+        pullRoomSnapshot(true);
+        toast(`Joined room ${roomCode}.`);
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function ensureDraft(topicId) {
+        if (!state.drafts[topicId]) state.drafts[topicId] = { mcq: {}, qp: '', ext: '', prac: '' };
+        return state.drafts[topicId];
+      }
+
+      function recomputeTopic(topicId) {
+        const s = state.scores[topicId] || { mcqPct: null, qpBestPct: 0, qpPasses: 0, verified: false, attempts: 0 };
+        s.verified = s.mcqPct !== null && s.mcqPct >= 85 && s.qpPasses >= 1;
+        state.scores[topicId] = s;
+      }
+
+      function renderHeader() {
+        TOPICS.forEach((t) => recomputeTopic(t.id));
+        const verified = TOPICS.filter((t) => state.scores[t.id].verified).length;
+        const pct = Math.round((verified / TOPICS.length) * 100);
+
+        document.getElementById('mastery-text').textContent = `${pct}% (${verified}/${TOPICS.length})`;
+        document.getElementById('mastery-bar').style.width = `${pct}%`;
+        document.getElementById('verified-foot').textContent = `${verified} / ${TOPICS.length} verified`;
+        document.getElementById('attempts-foot').textContent = `${state.history.length} attempts logged`;
+        document.getElementById('checklist-ratio').textContent = `${verified}/12`;
+
+        document.querySelectorAll('.gb-btn').forEach((b) => b.classList.toggle('active', b.dataset.gb === state.gb));
+        const gb = GRADE_BOUNDS[state.gb] || GRADE_BOUNDS.WPH11;
+        const unitTopics = TOPICS.filter((t) => t.unit === gb.unit);
+        const avg = unitTopics.reduce((acc, t) => {
+          const sc = state.scores[t.id];
+          return acc + ((sc.mcqPct || 0) * 0.4 + (sc.qpBestPct || 0) * 0.6);
+        }, 0) / unitTopics.length;
+        const proj = Math.round((avg / 100) * gb.max);
+
+        document.getElementById('readiness-label').textContent = `${gb.label} Raw-to-A Readiness`;
+        document.getElementById('readiness-raw').textContent = `${proj} / ${gb.max}`;
+        document.getElementById('readiness-bar').style.width = `${Math.min(100, Math.round((proj / gb.max) * 100))}%`;
+        document.getElementById('readiness-pct').textContent = `${Math.round(avg)}% projected`;
+        document.getElementById('readiness-gap').textContent = proj >= gb.gradeA ? `On Track (A=${gb.gradeA})` : `Need +${gb.gradeA - proj} for A`;
+
+        document.getElementById('peer-pill').classList.toggle('hidden', !state.peerMode);
+        document.getElementById('btn-peer-mode').textContent = `Peer Mode: ${state.peerMode ? 'On' : 'Off'}`;
+        document.getElementById('btn-peer-mode').classList.toggle('active', state.peerMode);
+        updateShareInput();
+      }
+
+      function renderChecklist() {
+        document.querySelectorAll('.unit-btn').forEach((b) => b.classList.toggle('active', b.dataset.unit === state.unitFilter));
+        const list = state.unitFilter === 'ALL' ? TOPICS : TOPICS.filter((t) => t.unit === state.unitFilter);
+        const wrap = document.getElementById('topic-grid');
+        wrap.innerHTML = list.map((t) => {
+          const sc = state.scores[t.id];
+          const active = t.id === state.activeTopicId;
+          return `
+            <button type="button" class="topic-tile ${active ? 'active' : ''}" data-id="${t.id}">
+              <span class="tick ${sc.verified ? 'verified' : ''}">${sc.verified ? '\u2713' : ''}</span>
+              <span style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:var(--ink-primary);">${t.title}</div>
+                <div class="muted" style="font-size:11px;margin-top:3px;">${t.unit} &middot; ${t.code} &middot; MCQ ${sc.mcqPct === null ? '--' : sc.mcqPct + '%'} &middot; QP ${sc.qpBestPct}%</div>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        wrap.querySelectorAll('.topic-tile').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeTopicId = btn.dataset.id;
+            state.view = 'studio';
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderCaretNote(id, val) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (hasUnicodeSup(val)) { el.textContent = 'Use ^ for powers'; el.className = 'caret-note warn'; }
+        else if (/\^/.test(val)) { el.textContent = '^ exponent ok'; el.className = 'caret-note ok'; }
+        else { el.textContent = 'Caret (^) ready'; el.className = 'caret-note'; }
+      }
+
+      function renderReveal(topicId, key, block) {
+        const rev = state.reveals[topicId] && state.reveals[topicId][key];
+        if (!rev) return '';
+        return `
+          <div class="reveal-panel">
+            <div class="row-between">
+              <strong style="font-size:12px;color:var(--cobalt-soft);">Mark Scheme Reveal (${rev.pct}%)</strong>
+              <span class="muted">${rev.hits}/${rev.checks.length} criteria</span>
+            </div>
+            ${rev.checks.map((c, idx) => `
+              <div class="crit-row ${c.awarded ? 'hit' : 'miss'}">
+                <div class="cluster">
+                  <span class="tag ${c.awarded ? 'emerald' : 'crimson'}">${c.code} &middot; ${c.tag}</span>
+                  <strong style="font-size:12.5px;">${c.label}</strong>
+                </div>
+                <button type="button" class="override-btn" data-key="${key}" data-idx="${idx}">${c.awarded ? 'Mark Missed' : 'Override Award'}</button>
+              </div>
+            `).join('')}
+            <div class="card" style="padding:10px 12px;font-size:12.5px;color:var(--ink-secondary);">
+              <strong style="color:var(--ink-primary);">Indicative Scheme:</strong> ${block.scheme}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderModeVisibility() {
+        const m = state.modeFilter || 'ALL';
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === m));
+        document.getElementById('sec-mcq').classList.toggle('hidden', !(m === 'ALL' || m === 'MCQ'));
+        document.getElementById('sec-qp').classList.toggle('hidden', !(m === 'ALL' || m === 'QP'));
+        document.getElementById('sec-ext').classList.toggle('hidden', !(m === 'ALL' || m === 'EXT'));
+        document.getElementById('sec-prac').classList.toggle('hidden', !(m === 'ALL' || m === 'PRAC'));
+      }
+
+      function renderStudio() {
+        const topic = getActiveTopic(state.activeTopicId);
+        const sc = state.scores[topic.id];
+        const draft = ensureDraft(topic.id);
+
+        document.getElementById('active-code-pill').textContent = `${topic.unit} · ${topic.code}`;
+        document.getElementById('active-gate-pill').textContent = sc.qpPasses >= 1 ? 'QP Gate: Passed' : 'QP Gate: Pending';
+        document.getElementById('active-gate-pill').className = `tag ${sc.qpPasses >= 1 ? 'emerald' : 'crimson'}`;
+        document.getElementById('active-topic-title').textContent = topic.title;
+        document.getElementById('active-topic-spec').textContent = topic.spec;
+
+        let answered = 0;
+        const mcqWrap = document.getElementById('mcq-list');
+        mcqWrap.innerHTML = topic.mcqs.map((m, i) => {
+          const picked = draft.mcq[i];
+          if (picked !== undefined) answered++;
+          return `
+            <div class="card-elev stack">
+              <p class="muted" style="color:var(--ink-primary);font-weight:600;">Q${i + 1}. ${m.q}</p>
+              <div class="mcq-grid">
+                ${m.options.map((opt, oi) => {
+                  let cls = 'mcq-btn';
+                  if (picked === oi) cls += ' active';
+                  if (picked !== undefined && oi === m.answer) cls += ' correct';
+                  else if (picked === oi && oi !== m.answer) cls += ' wrong';
+                  return `<button type="button" class="${cls}" data-qi="${i}" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+                }).join('')}
+              </div>
+              ${picked !== undefined ? `<div class="muted"><span class="tag ${picked === m.answer ? 'emerald' : 'crimson'}">${m.tag}</span> ${m.why}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+        document.getElementById('mcq-counter').textContent = `${answered}/${topic.mcqs.length}`;
+        mcqWrap.querySelectorAll('.mcq-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            draft.mcq[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+            saveState();
+            renderStudio();
+          });
+        });
+
+        const buildFree = (key, label, block, tagCls, rows) => `
+          <div class="row-between">
+            <div class="cluster">
+              <span class="tag ${tagCls}">${label}</span>
+              <span class="tag">${block.marks} marks</span>
+            </div>
+            <span class="caret-note" id="caret-${key}">Caret (^) ready</span>
+          </div>
+          <p class="muted" style="color:var(--ink-primary);font-weight:600;">${block.stem}</p>
+          <textarea id="ta-${key}" class="blind-input" rows="${rows}" placeholder="Write equations, substitution, units, and sign using ^ (e.g. v^2 = u^2 + 2as, m s^-2)...">${draft[key] || ''}</textarea>
+          ${renderReveal(topic.id, key, block)}
+        `;
+
+        document.getElementById('qp-card').innerHTML = buildFree('qp', 'Multi-part QP', topic.qp, 'cobalt', 5);
+        document.getElementById('ext-card').innerHTML = buildFree('ext', '6-Mark LoR', topic.ext, 'crimson', 6);
+        document.getElementById('prac-card').innerHTML = buildFree('prac', 'Core Practical', topic.prac, 'cobalt', 5);
+
+        ['qp', 'ext', 'prac'].forEach((key) => {
+          const ta = document.getElementById(`ta-${key}`);
+          renderCaretNote(`caret-${key}`, ta.value);
+          ta.addEventListener('input', () => {
+            draft[key] = ta.value;
+            renderCaretNote(`caret-${key}`, ta.value);
+            saveState();
+          });
+        });
+
+        renderModeVisibility();
+
+        document.querySelectorAll('.override-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.key;
+            const idx = Number(btn.dataset.idx);
+            const rev = state.reveals[topic.id][key];
+            rev.checks[idx].awarded = !rev.checks[idx].awarded;
+            rev.hits = rev.checks.filter((c) => c.awarded).length;
+            rev.pct = Math.round((rev.hits / rev.checks.length) * 100);
+            const all = ['qp', 'ext', 'prac'].map((k) => state.reveals[topic.id][k]).filter(Boolean);
+            const tot = all.reduce((a, r) => a + r.checks.length, 0);
+            const hit = all.reduce((a, r) => a + r.hits, 0);
+            state.scores[topic.id].qpBestPct = Math.max(state.scores[topic.id].qpBestPct, tot ? Math.round((hit / tot) * 100) : 0);
+            recomputeTopic(topic.id);
+            saveState();
+            renderAll();
+            toast('Mark override saved.');
+          });
+        });
+      }
+
+      function gradeFree(text, checks) {
+        const low = norm(text);
+        const graded = checks.map((c) => {
+          const hits = c.tokens.filter((tk) => low.includes(tk.toLowerCase())).length;
+          return { ...c, awarded: hits >= Math.min(2, c.tokens.length) && low.length > 4 };
+        });
+        const hits = graded.filter((x) => x.awarded).length;
+        return { checks: graded, hits, pct: Math.round((hits / graded.length) * 100) };
+      }
+
+      function submitForGrading() {
+        const topic = getActiveTopic(state.activeTopicId);
+        const draft = ensureDraft(topic.id);
+
+        if (hasUnicodeSup(`${draft.qp} ${draft.ext} ${draft.prac}`)) {
+          toast('Flagged Unicode superscript — use ^ (e.g. m s^-2).');
+        }
+
+        let mcqHits = 0;
+        const addedWeak = [];
+        topic.mcqs.forEach((m, i) => {
+          if (draft.mcq[i] === m.answer) mcqHits++;
+          else addedWeak.push({ id: `${Date.now()}-m-${i}`, topicId: topic.id, topicTitle: topic.title, tag: m.tag, note: m.why, resolved: false });
+        });
+        const mcqPct = Math.round((mcqHits / topic.mcqs.length) * 100);
+
+        const qpRev = gradeFree(draft.qp, topic.qp.checks);
+        const extRev = gradeFree(draft.ext, topic.ext.checks);
+        const pracRev = gradeFree(draft.prac, topic.prac.checks);
+
+        state.reveals[topic.id] = { qp: qpRev, ext: extRev, prac: pracRev };
+
+        [qpRev, extRev, pracRev].forEach((r) => {
+          r.checks.forEach((c) => {
+            if (!c.awarded) {
+              addedWeak.push({
+                id: `${Date.now()}-${c.tag}-${Math.random().toString(36).slice(2, 6)}`,
+                topicId: topic.id,
+                topicTitle: topic.title,
+                tag: c.tag,
+                note: `${c.code}: ${c.label}`,
+                resolved: false
+              });
+            }
+          });
+        });
+
+        const tot = qpRev.checks.length + extRev.checks.length + pracRev.checks.length;
+        const hit = qpRev.hits + extRev.hits + pracRev.hits;
+        const qpPct = Math.round((hit / tot) * 100);
+
+        const sc = state.scores[topic.id];
+        sc.mcqPct = sc.mcqPct === null ? mcqPct : Math.max(sc.mcqPct, mcqPct);
+        sc.qpBestPct = Math.max(sc.qpBestPct, qpPct);
+        if (qpPct >= 60) sc.qpPasses += 1;
+        sc.attempts += 1;
+        recomputeTopic(topic.id);
+
+        state.weakSpots = [...addedWeak, ...state.weakSpots].slice(0, 120);
+        state.history.unshift({ id: String(Date.now()), time: new Date().toLocaleString(), topic: topic.title, code: topic.code, mcqPct, qpPct });
+
+        saveState();
+        renderAll();
+        toast(`Graded ${topic.title}: MCQ ${mcqPct}% · QP ${qpPct}%`);
+      }
+
+      function renderDiagnostics() {
+        const grid = document.getElementById('err-grid');
+        grid.innerHTML = ERROR_CODES.map((code) => {
+          const cnt = state.weakSpots.filter((w) => !w.resolved && w.tag === code).length;
+          return `<div class="err-card"><div class="code">${code}</div><div class="count">${cnt}</div></div>`;
+        }).join('');
+
+        const weakWrap = document.getElementById('weak-list');
+        if (!state.weakSpots.length) {
+          weakWrap.innerHTML = '<p class="muted">No weak spots recorded yet.</p>';
+        } else {
+          weakWrap.innerHTML = state.weakSpots.map((w) => `
+            <div class="crit-row ${w.resolved ? 'hit' : 'miss'}">
+              <div>
+                <span class="tag ${w.resolved ? 'emerald' : 'crimson'}">${w.tag}</span>
+                <strong style="margin-left:6px;">${w.topicTitle}</strong>
+                <div class="muted" style="margin-top:3px;">${w.note}</div>
+              </div>
+              <button type="button" class="resolve-btn" data-id="${w.id}">${w.resolved ? 'Reopen' : 'Mark Fixed'}</button>
+            </div>
+          `).join('');
+          weakWrap.querySelectorAll('.resolve-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const item = state.weakSpots.find((x) => x.id === btn.dataset.id);
+              if (item) { item.resolved = !item.resolved; saveState(); renderAll(); }
+            });
+          });
+        }
+
+        const histWrap = document.getElementById('history-list');
+        if (!state.history.length) {
+          histWrap.innerHTML = '<p class="muted log-mono">No attempts logged yet.</p>';
+        } else {
+          histWrap.innerHTML = state.history.map((h) => `
+            <div class="crit-row hit">
+              <div class="log-mono" style="font-size:12px;">
+                <strong>${h.topic}</strong> &middot; ${h.code} &middot; ${h.time}
+              </div>
+              <span class="tag cobalt log-mono">MCQ ${h.mcqPct}% &middot; QP ${h.qpPct}%</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderViews() {
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
+        document.getElementById('view-studio').classList.toggle('hidden', state.view !== 'studio');
+        document.getElementById('view-diagnostics').classList.toggle('hidden', state.view !== 'diagnostics');
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderChecklist();
+        renderViews();
+        renderStudio();
+        renderDiagnostics();
+      }
+
+      function tickCountdown() {
+        const pill = document.getElementById('countdown-pill');
+        if (!pill) return;
+        const diff = Math.max(0, EXAM_TARGET_MS - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const p = (n) => String(n).padStart(2, '0');
+        pill.textContent = `${p(d)}D : ${p(h)}H : ${p(m)}M : ${p(s)}S`;
+      }
+
+      function clearDraft() {
+        delete state.drafts[state.activeTopicId];
+        delete state.reveals[state.activeTopicId];
+        saveState();
+        renderStudio();
+        toast('Draft cleared.');
+      }
+
+      document.querySelectorAll('.gb-btn').forEach((b) => b.addEventListener('click', () => { state.gb = b.dataset.gb; saveState(); renderHeader(); }));
+      document.querySelectorAll('.unit-btn').forEach((b) => b.addEventListener('click', () => { state.unitFilter = b.dataset.unit; saveState(); renderChecklist(); }));
+      document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { state.modeFilter = b.dataset.mode; saveState(); renderModeVisibility(); }));
+      document.querySelectorAll('.view-btn').forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.view; saveState(); renderViews(); }));
+
+      document.getElementById('btn-new-variant').addEventListener('click', () => {
+        if (!state.variantIndex) state.variantIndex = {};
+        state.variantIndex[state.activeTopicId] = (state.variantIndex[state.activeTopicId] || 0) + 1;
+        delete state.drafts[state.activeTopicId];
+        delete state.reveals[state.activeTopicId];
+        saveState();
+        renderStudio();
+        toast('Loaded a fresh question set.');
+      });
+
+      document.getElementById('btn-submit-grading-top').addEventListener('click', submitForGrading);
+      document.getElementById('btn-submit-grading-bottom').addEventListener('click', submitForGrading);
+      document.getElementById('btn-clear-draft-top').addEventListener('click', clearDraft);
+      document.getElementById('btn-clear-draft-bottom').addEventListener('click', clearDraft);
+
+      document.getElementById('btn-peer-mode').addEventListener('click', () => {
+        state.peerMode = !state.peerMode;
+        if (state.peerMode) { state.drafts = {}; state.reveals = {}; }
+        saveState();
+        renderAll();
+        toast(state.peerMode ? 'Peer Mode enabled.' : 'Peer Mode disabled.');
+      });
+
+      document.getElementById('btn-drill-weakest').addEventListener('click', () => {
+        const counts = {};
+        ERROR_CODES.forEach((c) => { counts[c] = 0; });
+        state.weakSpots.filter((w) => !w.resolved).forEach((w) => { counts[w.tag] = (counts[w.tag] || 0) + 1; });
+        const worst = ERROR_CODES.slice().sort((a, b) => counts[b] - counts[a])[0];
+        const match = state.weakSpots.find((w) => !w.resolved && w.tag === worst);
+        if (match) state.activeTopicId = match.topicId;
+        state.view = 'studio';
+        saveState();
+        renderAll();
+        toast(`Focused on weakest code: ${worst}`);
+      });
+
+      document.getElementById('btn-clear-resolved').addEventListener('click', () => {
+        state.weakSpots = state.weakSpots.filter((w) => !w.resolved);
+        saveState();
+        renderDiagnostics();
+        toast('Resolved items cleared.');
+      });
+
+      document.getElementById('btn-encode-hash').addEventListener('click', () => { updateShareInput(); toast('Hash link updated.'); });
+      document.getElementById('btn-copy-link').addEventListener('click', () => {
+        const inp = document.getElementById('share-url-input');
+        inp.select();
+        document.execCommand('copy');
+        toast('Share link copied.');
+      });
+      document.getElementById('btn-load-hash').addEventListener('click', () => {
+        const raw = document.getElementById('share-url-input').value;
+        const idx = raw.indexOf('#');
+        if (idx === -1) return toast('No hash found.');
+        try {
+          const parsed = decodeHash(raw.slice(idx));
+          if (!parsed || !parsed.scores) return toast('Invalid hash data.');
+          state = { ...emptyState(), ...parsed, scores: { ...emptyState().scores, ...parsed.scores } };
+          saveState();
+          renderAll();
+          toast('Loaded state from hash.');
+        } catch (_e) { toast('Hash decode failed.'); }
+      });
+
+      document.getElementById('btn-join-room').addEventListener('click', () => joinRoom(document.getElementById('room-code-input').value));
+      document.getElementById('btn-push-room').addEventListener('click', () => pushRoomSnapshot(false));
+      document.getElementById('btn-pull-room').addEventListener('click', () => pullRoomSnapshot(false));
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ial-as-physics-blind-grader.json';
+        a.click();
+        toast('JSON exported.');
+      });
+
+      const fileInp = document.getElementById('file-import');
+      document.getElementById('btn-import-json').addEventListener('click', () => fileInp.click());
+      fileInp.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(String(r.result || '{}'));
+            state = { ...emptyState(), ...p, scores: { ...emptyState().scores, ...(p.scores || {}) } };
+            saveState();
+            renderAll();
+            toast('JSON imported.');
+          } catch (_e) { toast('Invalid JSON file.'); }
+        };
+        r.readAsText(f);
+        fileInp.value = '';
+      });
+
+      const repModal = document.getElementById('report-modal');
+      document.getElementById('btn-paste-report').addEventListener('click', () => repModal.classList.add('open'));
+      document.getElementById('close-report-modal').addEventListener('click', () => repModal.classList.remove('open'));
+      document.getElementById('apply-report-btn').addEventListener('click', () => {
+        const lines = document.getElementById('report-textarea').value.split(/\r?\n/).filter(Boolean);
+        let n = 0;
+        lines.forEach((line) => {
+          const low = line.toLowerCase();
+          const t = TOPICS.find((x) => low.includes(x.title.toLowerCase().split(' ')[0]) || low.includes(x.id));
+          if (!t) return;
+          n++;
+          const mcqM = line.match(/mcq\s*[:=]?\s*(\d{1,3})/i);
+          const qpM = line.match(/qp\s*[:=]?\s*(\d{1,3})/i);
+          const tagM = line.match(/\b(SIGN|UNIT|DEF|UNC|SF|VEC|LOGIC)\b/i);
+          if (mcqM) state.scores[t.id].mcqPct = Math.min(100, Number(mcqM[1]));
+          if (qpM) {
+            const v = Math.min(100, Number(qpM[1]));
+            state.scores[t.id].qpBestPct = Math.max(state.scores[t.id].qpBestPct, v);
+            if (v >= 60) state.scores[t.id].qpPasses += 1;
+          }
+          if (tagM) state.weakSpots.unshift({ id: `${Date.now()}-r-${n}`, topicId: t.id, topicTitle: t.title, tag: tagM[1].toUpperCase(), note: line, resolved: false });
+        });
+        repModal.classList.remove('open');
+        document.getElementById('report-textarea').value = '';
+        saveState();
+        renderAll();
+        toast(n ? `Imported ${n} report line(s).` : 'No matching topic found.');
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        state = emptyState();
+        saveState();
+        resetModal.classList.remove('open');
+        renderAll();
+        toast('Tracker reset.');
+      });
+
+      const initialRoomMatch = (window.location.hash || '').match(/room=([^&]+)/);
+      if (initialRoomMatch) joinRoom(decodeURIComponent(initialRoomMatch[1]));
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
